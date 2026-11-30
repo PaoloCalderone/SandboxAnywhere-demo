@@ -1,5 +1,5 @@
 # SandboxAnywhere demo
 
-[Open the demo](https://paolocalderone.github.io/SandboxAnywhere-demo/) · [Set up a machine](https://paolocalderone.github.io/SandboxAnywhere-demo/connect/)
+Open the Pages deployment from this repository’s About panel. Choose Set up a machine for the private connector.
 
-The dashboard is a browser-local simulation. Real work runs through the separate private connector. No credentials are collected by this site. Compiled distribution only. Source remains private.
+The dashboard is a browser-local simulation. Real work runs through the separate private connector. This site collects no credentials. Compiled distribution only. Source remains private.
