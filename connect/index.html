@@ -18,11 +18,11 @@ if(location.hostname.endsWith(pagesSuffix)){
  const owner=location.hostname.slice(0,-pagesSuffix.length);
  if(/^[a-z0-9-]+$/.test(owner)){
   const repository='https://github.com/'+owner+'/SandboxAnywhere';
-  const build=repository+'/actions/runs/46394277016/artifacts/';
-  document.querySelector('[data-connector="mac"]').href='https://github.com/login?return_to='+encodeURIComponent(build+'15364583650');
-  document.querySelector('[data-connector="linux"]').href='https://github.com/login?return_to='+encodeURIComponent(build+'15363879336');
+  const build=repository+'/actions/runs/46394817958/artifacts/';
+  document.querySelector('[data-connector="mac"]').href='https://github.com/login?return_to='+encodeURIComponent(build+'15364479062');
+  document.querySelector('[data-connector="linux"]').href='https://github.com/login?return_to='+encodeURIComponent(build+'15365114499');
   document.getElementById('latest-builds').href='https://github.com/login?return_to='+encodeURIComponent(repository+'/actions/workflows/desktop.yml');
-  document.getElementById('download-help').href='https://github.com/login?return_to='+encodeURIComponent(repository+'/actions/runs/46394277016#artifacts');
+  document.getElementById('download-help').href='https://github.com/login?return_to='+encodeURIComponent(repository+'/actions/runs/46394817958#artifacts');
  }
 }
 if(location.hash)history.replaceState(null,'',location.pathname);
