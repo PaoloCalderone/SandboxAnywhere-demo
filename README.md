@@ -2,15 +2,17 @@
 
 Your agents. Your sandboxes. Anywhere.
 
-[Try the demo](https://paolocalderone.github.io/SandboxAnywhere-demo/) · [Development updates](https://paolocalderone.github.io/SandboxAnywhere-demo/updates/) · [Set up a machine](https://paolocalderone.github.io/SandboxAnywhere-demo/connect/)
+[Try the demo](https://paolocalderone.github.io/SandboxAnywhere-demo/) · [Set up a machine](https://paolocalderone.github.io/SandboxAnywhere-demo/connect/) · [Development updates](https://paolocalderone.github.io/SandboxAnywhere-demo/updates/)
 
-The public dashboard is a browser-local simulation. Real environments run through the separate private connector. No credentials are collected here. Compiled distribution only; source remains private.
+The public dashboard is a browser-local simulation. Real environments run through the separate Mac connector; source and connector downloads remain private.
 
-| Status | Progress |
+| Version | Status |
 | --- | --- |
-| Released · Mac 0.4.0 | Mountless Docker environments, interactive shell, organized project folders and confirmed deletion with files moved to Trash. |
-| Under test · 0.5.0 | VM file picker, terminal streaming and separate window, multi-agent preparation, native network review and browser inside the VM. |
-| In development | Connect agents and the human viewer to the same browser session, with visible tabs and manual login handoff. |
-| Planned | In-app workspace dashboard, verified filesystem export/restore and SSH transfer, shared subscription sign-in and local model endpoints. |
+| Mac 0.5.0 preview | Shared VM browser with visible tabs and manual control, embedded workspace, streamed and detachable terminal, VM file picker, native network review |
+| Verified | 128 interface checks, 76 connector checks, real VM browser/tool handoff |
+| Provider limit | The real OpenCode model check reached the free provider’s usage quota. No paid fallback was selected. |
+| Planned | Whole-VM migration, snapshots, shared subscription sign-in and local model setup |
 
-Updated 1 December 2026. Version 0.5.0 is not released. The public development log records tested work separately from planned features. No claim of full desktop control or absolute isolation.
+The browser and profile stay inside the VM. Manual handoff gates browser tools cooperatively; it does not stop arbitrary VM code. This preview is not a full desktop or a security certification. The Mac app is not notarized. See the development log for verification scope and current limits.
+
+This repository contains compiled demo assets and third-party notices. Do not enter credentials into the simulation.
