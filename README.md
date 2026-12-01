@@ -2,7 +2,7 @@
 
 Your agents. Your sandboxes. Anywhere.
 
-[Try the demo](https://paolocalderone.github.io/SandboxAnywhere-demo/) · [Set up a machine](https://paolocalderone.github.io/SandboxAnywhere-demo/connect/) · [Development updates](https://paolocalderone.github.io/SandboxAnywhere-demo/updates/)
+Open the deployed GitHub Pages site to try the demo. [Machine setup](connect/) · [Development updates](updates/)
 
 The public dashboard is a browser-local simulation. Real environments run through the separate Mac connector; source and connector downloads remain private.
 
