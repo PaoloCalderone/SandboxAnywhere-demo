@@ -1,18 +1,17 @@
 # SandboxAnywhere
 
-Your agents. Your sandboxes. Anywhere.
+Private sandboxes for AI agents, on every computer you own.
 
-Open the deployed GitHub Pages site to try the demo. [Machine setup](connect/) · [Development updates](updates/)
+**[Website and downloads](https://sandboxanywhere.paolinosound.com)** · [All releases](https://github.com/PaoloCalderone/SandboxAnywhere-demo/releases) · [Interface demo](https://sandboxanywhere.paolinosound.com/demo/)
 
-The public dashboard is a browser-local simulation. Real environments run through the separate Mac connector; source and connector downloads remain private.
+This repository holds the public website, a compiled interface demo and the app releases. The source of the app is private.
 
-| Version | Status |
+| Folder | Contents |
 | --- | --- |
-| Mac 0.5.0 preview | Shared VM browser with visible tabs and manual control, embedded workspace, streamed and detachable terminal, VM file picker, native network review |
-| Verified | 128 interface checks, 76 connector checks, real VM browser/tool handoff |
-| Provider limit | The real OpenCode model check reached the free provider’s usage quota. No paid fallback was selected. |
-| Planned | Whole-VM migration, snapshots, shared subscription sign-in and local model setup |
+| `/` | Website. `styles.css`, `app.js` and the fonts are shared with home.paolinosound.com; `site.css` and `site.js` belong to this page |
+| `demo/` | Compiled demo. It runs only in the browser; do not enter credentials |
+| Releases | Packages under permanent names, so `/releases/latest/download/NAME` always gives the newest. `update.json` is the signed description the app uses to update itself |
 
-The browser and profile stay inside the VM. Manual handoff gates browser tools cooperatively; it does not stop arbitrary VM code. This preview is not a full desktop or a security certification. The Mac app is not notarized. See the development log for verification scope and current limits.
+Cloudflare publishes the site on every push to `main`.
 
-This repository contains compiled demo assets and third-party notices. Do not enter credentials into the simulation.
+The app is a preview. It is not signed by Apple or Microsoft, so both systems ask for confirmation the first time.

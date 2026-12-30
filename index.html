@@ -1,21 +1,153 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#101214" />
-    <meta
-      name="description"
-      content="Your agents. Your sandboxes. Anywhere. Explore a local-first workspace management demo."
-    />
-    <title>SandboxAnywhere — Your workspace, everywhere</title>
-    <link rel="icon" type="image/svg+xml" href="/SandboxAnywhere-demo/favicon.svg" />
-    <script type="module" crossorigin src="/SandboxAnywhere-demo/assets/demo-Bytm0asu.js"></script>
-    <link rel="modulepreload" crossorigin href="/SandboxAnywhere-demo/assets/styles-C3xxj5ZO.js">
-    <link rel="stylesheet" crossorigin href="/SandboxAnywhere-demo/assets/styles-CVGoF-Am.css">
-  </head>
-  <body>
-<aside style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 24px;border-bottom:1px solid #303b33;background:#18221b;color:#b7cbb3;font:12px -apple-system,BlinkMacSystemFont,sans-serif"><span style="font-size:10px;letter-spacing:1.2px">YOUR HARDWARE. YOUR WORKSPACE.</span><a style="color:#d2e4c8;text-decoration:none;font-weight:600;white-space:nowrap" href="./connect/">Connect your Mac</a></aside>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SandboxAnywhere — Private sandboxes for AI agents, on every computer you own</title>
+<meta name="description" content="Give AI agents their own private computer. One app for Mac, Windows and Linux that creates sandboxes and moves them between the computers you own.">
+<meta name="theme-color" content="#0a0a09">
+<link rel="canonical" href="https://sandboxanywhere.paolinosound.com/">
+<meta property="og:title" content="SandboxAnywhere">
+<meta property="og:description" content="Private sandboxes for AI agents, on every computer you own.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sandboxanywhere.paolinosound.com/">
+<meta property="og:image" content="https://sandboxanywhere.paolinosound.com/assets/app.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=1">
+<link rel="stylesheet" href="site.css?v=1">
+</head>
+<body>
+
+<canvas class="bg-wave" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span></div>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="top" id="top">
+  <a class="mark" href="#top" aria-label="SandboxAnywhere, back to top">
+    <svg class="mark__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12 4 7.5M12 12v9"/></svg>
+    <span class="mark__name">SandboxAnywhere</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#try" data-nav>Try it</a>
+    <a href="#app" data-nav>The app</a>
+    <a href="#download" data-nav>Download</a>
+  </nav>
+  <p class="clock"><span class="clock__dot"></span>v0.6.0</p>
+</header>
+
+<main>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__inner">
+      <p class="kicker reveal">Mac, Windows, Linux<span class="kicker__sep"></span>Free</p>
+      <h1 class="hero__title hero__title--long" id="hero-title">
+        <span class="line"><span class="word">Sandbox</span></span>
+        <span class="line"><span class="word word--serif">Anywhere</span></span>
+      </h1>
+      <div class="hero__foot">
+        <p class="hero__lede reveal">Give an AI agent a private computer of its own, where it can work without seeing your files. Then pick up the same sandbox on any computer you own.</p>
+        <div class="hero__get reveal">
+          <a class="contact__cta" data-download href="#download">
+            <span class="contact__cta-label" data-download-label>Download</span>
+            <span class="contact__cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg></span>
+          </a>
+          <p class="hero__note" data-download-note>Version 0.6.0 for Mac, Windows and Linux</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker__track" data-ticker="OpenCode,Claude Code,Codex,GitHub Copilot,Cursor,Goose,Aider,Qwen Code"></div></div>
+
+  <section class="section" id="try" aria-labelledby="try-title">
+    <header class="section__head">
+      <span class="section__num">01</span>
+      <h2 class="section__title" id="try-title">Move one</h2>
+      <span class="section__meta">Simulation</span>
+    </header>
+    <p class="lead reveal">Drag a sandbox to another computer, or select it and choose where it goes.</p>
+
+    <div class="net" id="net">
+      <svg class="net__wires" aria-hidden="true"><path id="wire"/><circle id="packet" r="5"/></svg>
+      <section class="node" data-node="laptop" data-chip="ARM" aria-label="MacBook"><header><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H5zM2 19h20"/></svg><h3>MacBook</h3><p>ARM</p></header><ul></ul><button type="button" class="node__here" hidden>Move here</button></section>
+      <section class="node" data-node="server" data-chip="Intel / AMD" aria-label="Home server"><header><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/></svg><h3>Home server</h3><p>Intel / AMD</p></header><ul></ul><button type="button" class="node__here" hidden>Move here</button></section>
+      <section class="node" data-node="studio" data-chip="ARM" aria-label="Studio Mac"><header><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM9 20h6M12 16v4"/></svg><h3>Studio Mac</h3><p>ARM</p></header><ul></ul><button type="button" class="node__here" hidden>Move here</button></section>
+    </div>
+    <div class="net__foot">
+      <p id="net-status" role="status">Three computers, one list of sandboxes.</p>
+      <button type="button" class="textlink" id="net-reset">Start over</button>
+    </div>
+    <p class="after"><a class="textlink" href="demo/">Open the full interface demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></a></p>
+  </section>
+
+  <section class="section" id="app" aria-labelledby="app-title">
+    <header class="section__head">
+      <span class="section__num">02</span>
+      <h2 class="section__title" id="app-title">The app</h2>
+      <span class="section__meta">One window</span>
+    </header>
+
+    <figure class="shot reveal"><img src="assets/app.jpg" width="1440" height="1000" alt="The SandboxAnywhere window: sandboxes from a laptop and a home server in one list, with their agent and status." loading="lazy"><figcaption>Sandboxes from two computers in one list. Example data.</figcaption></figure>
+
+    <div class="facts">
+      <details class="fact reveal" open><summary><span>Set up with one button</span><i aria-hidden="true"></i></summary><p>The app installs the sandbox engine, opens the sign-in page and makes a folder for your files. You never type a command to install, connect or move anything.</p></details>
+      <details class="fact reveal"><summary><span>A separate computer for each agent</span><i aria-hidden="true"></i></summary><p>Each sandbox is a virtual machine with its own disk. It cannot see your files until you add them, and you decide which sites it can reach.</p></details>
+      <details class="fact reveal"><summary><span>A browser you share</span><i aria-hidden="true"></i></summary><p>Watch the agent use a browser inside the sandbox. Take over to sign in to a site, then hand it back. This part is experimental.</p></details>
+      <details class="fact reveal"><summary><span>All your computers together</span><i aria-hidden="true"></i></summary><p>Open the app on each one and press Connect. They find each other through your own Tailscale account, and no address is public. With a single computer you can skip this.</p></details>
+      <details class="fact reveal"><summary><span>Take a sandbox with you</span><i aria-hidden="true"></i></summary><p>Move it to another computer, duplicate it, or save it to a file. Take only the files, or everything including installed tools when both computers have the same type of processor. The original stays, stopped, until you delete it.</p></details>
+    </div>
+  </section>
+
+  <section class="section" id="download" aria-labelledby="download-title">
+    <header class="section__head">
+      <span class="section__num">03</span>
+      <h2 class="section__title" id="download-title">Download</h2>
+      <span class="section__meta">Version 0.6.0</span>
+    </header>
+
+    <ul class="files" id="files">
+      <li data-os="mac"><a class="file" href="https://github.com/PaoloCalderone/SandboxAnywhere-demo/releases/latest/download/SandboxAnywhere-macOS.dmg"><div><strong>Mac</strong><span>Apple silicon, <span data-size data-file="SandboxAnywhere-macOS.dmg">121 MB</span></span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></li>
+      <li data-os="windows"><a class="file" href="https://github.com/PaoloCalderone/SandboxAnywhere-demo/releases/latest/download/SandboxAnywhere-Windows-Setup.exe"><div><strong>Windows</strong><span>Installer, <span data-size data-file="SandboxAnywhere-Windows-Setup.exe">124 MB</span></span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></li>
+      <li data-os="windows-portable"><a class="file" href="https://github.com/PaoloCalderone/SandboxAnywhere-demo/releases/latest/download/SandboxAnywhere-Windows-Portable.exe"><div><strong>Windows portable</strong><span>One file, runs from a USB drive, <span data-size data-file="SandboxAnywhere-Windows-Portable.exe">112 MB</span></span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></li>
+      <li data-os="linux"><a class="file" href="https://github.com/PaoloCalderone/SandboxAnywhere-demo/releases/latest/download/SandboxAnywhere-Linux-x64.deb"><div><strong>Linux</strong><span>Ubuntu package, Intel or AMD, <span data-size data-file="SandboxAnywhere-Linux-x64.deb">102 MB</span></span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></li>
+      <li data-os="linux-arm"><a class="file" href="https://github.com/PaoloCalderone/SandboxAnywhere-demo/releases/latest/download/SandboxAnywhere-Linux-arm64.deb"><div><strong>Linux on ARM</strong><span>Ubuntu package, <span data-size data-file="SandboxAnywhere-Linux-arm64.deb">96 MB</span></span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></li>
+      <li data-os="linux-appimage"><a class="file" href="https://github.com/PaoloCalderone/SandboxAnywhere-demo/releases/latest/download/SandboxAnywhere-Linux-x64.AppImage"><div><strong>Linux AppImage</strong><span>One file, Intel or AMD, <span data-size data-file="SandboxAnywhere-Linux-x64.AppImage">127 MB</span></span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></li>
+      <li data-os="linux-arm-appimage"><a class="file" href="https://github.com/PaoloCalderone/SandboxAnywhere-demo/releases/latest/download/SandboxAnywhere-Linux-arm64.AppImage"><div><strong>Linux AppImage on ARM</strong><span>One file, <span data-size data-file="SandboxAnywhere-Linux-arm64.AppImage">128 MB</span></span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></li>
+    </ul>
+
+    <div class="about__grid notes">
+      <div class="reveal">
+        <h3 class="notes__title">Opening it the first time</h3>
+        <p data-os-note="mac"><strong>Mac.</strong> Drag the app to Applications and open it. macOS will say it cannot check the developer: open System Settings, Privacy &amp; Security, and choose Open Anyway.</p>
+        <p data-os-note="windows"><strong>Windows.</strong> SmartScreen may appear because the app is not signed. Choose More info, then Run anyway.</p>
+        <p data-os-note="linux"><strong>Linux.</strong> Open the .deb with your software installer. For the AppImage, allow it to run as a program in the file properties.</p>
+        <p class="notes__small">Later updates arrive inside the app: press the version number under its name. Every update is checked against a signature before it is installed.</p>
+      </div>
+      <dl class="about__facts reveal">
+        <div><dt>Mac</dt><dd>Apple silicon, macOS 14 or later</dd></div>
+        <div><dt>Windows</dt><dd>Windows 11, 64-bit Intel or AMD</dd></div>
+        <div><dt>Linux</dt><dd>Ubuntu 24.04 or later</dd></div>
+        <div><dt>Memory</dt><dd>8 GB or more</dd></div>
+        <div><dt>Accounts</dt><dd>Docker. Tailscale for several computers</dd></div>
+        <div><dt>State</dt><dd>Preview. Tested on Mac; Windows and Linux are new</dd></div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>By <a href="https://home.paolinosound.com">Paolo Calderone</a></p>
+  <p class="foot__mid">Set in Archivo and Instrument Serif</p>
+  <p><a href="https://github.com/PaoloCalderone/SandboxAnywhere-demo/releases">All releases</a> · <a href="https://github.com/PaoloCalderone/SandboxAnywhere-demo/blob/main/THIRD_PARTY_NOTICES.md">Notices</a> · <a href="#top">Back to top</a></p>
+</footer>
+
+<button class="motion-toggle" id="motion-toggle" type="button" hidden></button>
+
+<script src="app.js?v=1" defer></script>
+<script src="site.js?v=1" defer></script>
+</body>
 </html>
