@@ -111,3 +111,11 @@
   document.getElementById("net-reset").addEventListener("click", reset);
   reset();
 })();
+
+/* The page cursor cannot follow the pointer into the app window: hide it there. */
+(function () {
+  var frame = document.querySelector(".live iframe"), cursor = document.querySelector(".cursor");
+  if (!frame || !cursor) return;
+  frame.addEventListener("mouseenter", function () { cursor.classList.add("is-away"); });
+  frame.addEventListener("mouseleave", function () { cursor.classList.remove("is-away"); });
+})();
