@@ -21,7 +21,7 @@
     mine.classList.add("is-yours");
     button.href = link.href;
     label.textContent = "Download for " + { mac: "Mac", windows: "Windows", linux: "Linux" }[os];
-    note.textContent = "Version 0.6.0, " + link.querySelector("[data-size]").textContent + (os === "mac" ? ". Apple silicon only" : "");
+    note.textContent = "Version 0.7.0, " + link.querySelector("[data-size]").textContent + (os === "mac" ? ". Apple silicon only" : "");
     document.querySelectorAll('[data-os-note="' + os + '"]').forEach(function (el) { el.classList.add("is-yours"); });
   } else if (os === "phone") {
     label.textContent = "See downloads";
@@ -91,7 +91,7 @@
     var a = box.el.getBoundingClientRect(), b = target.querySelector("ul").getBoundingClientRect();
     var x1 = a.left + a.width / 2 - area.left, y1 = a.top + a.height / 2 - area.top, x2 = b.left + b.width / 2 - area.left, y2 = b.top + 40 - area.top, lift = Math.abs(x2 - x1) > 40 ? 70 : 0;
     busy = true; selected = null; render(); wire.setAttribute("d", "M" + x1 + " " + y1 + " C" + x1 + " " + (y1 + lift) + " " + x2 + " " + (y2 + lift) + " " + x2 + " " + y2); net.classList.add("is-moving");
-    status.textContent = "Moving " + box.name + " to " + title(target) + ": " + (same ? "files, tools and settings." : "files only, because the processors are different.");
+    status.textContent = "Moving " + box.name + " to " + title(target) + ": " + (same ? "the whole disk." : "files and settings, then its programs are installed again for the other processor.");
     var began = performance.now(), length = wire.getTotalLength(), time = reduce ? 1 : 1700;
     (function frame(now) {
       if (id !== run) return;
@@ -102,7 +102,7 @@
       // Like the app: the original is kept, stopped, on the computer it came from.
       var copy = { name: box.name, agent: box.agent, node: target.dataset.node };
       boxes = boxes.filter(function (item) { return !(item.stopped && item.name === box.name); }); box.stopped = true; boxes.push(copy); render(); copy.el.focus({ preventScroll: true });
-      status.textContent = box.name + " now runs on " + title(target) + (same ? ". " : ", with its agent installed again. ") + "The original stays on " + title(from) + ", stopped, until you delete it.";
+      status.textContent = box.name + " now runs on " + title(target) + (same ? ". " : ", with its programs installed again. ") + "The original stays on " + title(from) + ", stopped, until you delete it.";
     })(began);
   }
 

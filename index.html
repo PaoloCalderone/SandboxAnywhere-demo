@@ -35,7 +35,7 @@
     <a href="#app" data-nav>The app</a>
     <a href="#download" data-nav>Download</a>
   </nav>
-  <p class="clock"><span class="clock__dot"></span>v0.6.0</p>
+  <p class="clock"><span class="clock__dot"></span>v0.7.0</p>
 </header>
 
 <main>
@@ -54,7 +54,7 @@
             <span class="contact__cta-label" data-download-label>Download</span>
             <span class="contact__cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg></span>
           </a>
-          <p class="hero__note" data-download-note>Version 0.6.0 for Mac, Windows and Linux</p>
+          <p class="hero__note" data-download-note>Version 0.7.0 for Mac, Windows and Linux</p>
         </div>
       </div>
     </div>
@@ -90,15 +90,16 @@
     </header>
 
     <p class="lead reveal">This is the app itself. Use it.</p>
-    <div class="live reveal"><iframe src="app/?v=1" title="Interactive SandboxAnywhere app with example data" loading="lazy" allow="clipboard-write"></iframe></div>
-    <div class="net__foot"><p class="live__note">The same interface as the installed app, with example computers simulated in this page. Open a sandbox, type in its terminal, move it. Nothing you do leaves your browser.</p><a class="textlink" href="app/" target="_blank" rel="noopener">Full window <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></a></div>
+    <div class="live reveal"><iframe src="app/?v=2" title="Interactive SandboxAnywhere app with example data" loading="lazy" allow="clipboard-write"></iframe></div>
+    <div class="net__foot"><p class="live__note">The same interface as the installed app, with example computers simulated in this page. Drag a sandbox to another computer, open one, type in its terminal. Nothing you do leaves your browser.</p><a class="textlink" href="app/" target="_blank" rel="noopener">Full window <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></a></div>
 
     <div class="facts">
       <details class="fact reveal" open><summary><span>Set up with one button</span><i aria-hidden="true"></i></summary><p>The app installs the sandbox engine, opens the sign-in page and makes a folder for your files. You never type a command to install, connect or move anything.</p></details>
       <details class="fact reveal"><summary><span>A separate computer for each agent</span><i aria-hidden="true"></i></summary><p>Each sandbox is a virtual machine with its own disk. It cannot see your files until you add them, and you decide which sites it can reach.</p></details>
+      <details class="fact reveal"><summary><span>You hear about blocked requests</span><i aria-hidden="true"></i></summary><p>When a sandbox tries to reach something you have not allowed, the app shows it and you choose Allow or Block. Everything blocked stays listed in the Network tab, so you can change your mind later. Pings are reported too, but the sandbox engine never lets them out.</p></details>
       <details class="fact reveal"><summary><span>A browser you share</span><i aria-hidden="true"></i></summary><p>Watch the agent use a browser inside the sandbox. Take over to sign in to a site, then hand it back. This part is experimental.</p></details>
       <details class="fact reveal"><summary><span>All your computers together</span><i aria-hidden="true"></i></summary><p>Open the app on each one and press Connect. They find each other through your own Tailscale account, and no address is public. With a single computer you can skip this.</p></details>
-      <details class="fact reveal"><summary><span>Take a sandbox with you</span><i aria-hidden="true"></i></summary><p>Move it to another computer, duplicate it, or save it to a file. Take only the files, or everything including installed tools when both computers have the same type of processor. The original stays, stopped, until you delete it.</p></details>
+      <details class="fact reveal"><summary><span>Take a sandbox with you</span><i aria-hidden="true"></i></summary><p>Drag it to another computer, duplicate it, or save it to a file. Everything goes with it. Between computers with the same type of processor the whole disk is copied; otherwise your files and settings are copied and the programs are installed again. You see each step and the percentage while you keep working. The original stays, stopped, until you delete it.</p></details>
     </div>
   </section>
 
@@ -106,11 +107,11 @@
     <header class="section__head">
       <span class="section__num">03</span>
       <h2 class="section__title" id="download-title">Download</h2>
-      <span class="section__meta">Version 0.6.0</span>
+      <span class="section__meta">Version 0.7.0</span>
     </header>
 
     <ul class="files" id="files">
-      <li data-os="mac"><a class="file" href="https://github.com/PaoloCalderone/SandboxAnywhere-demo/releases/latest/download/SandboxAnywhere-macOS.dmg"><div><strong>Mac</strong><span>Apple silicon, <span data-size data-file="SandboxAnywhere-macOS.dmg">121 MB</span></span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></li>
+      <li data-os="mac"><a class="file" href="https://github.com/PaoloCalderone/SandboxAnywhere-demo/releases/latest/download/SandboxAnywhere-macOS.dmg"><div><strong>Mac</strong><span>Apple silicon, <span data-size data-file="SandboxAnywhere-macOS.dmg">122 MB</span></span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></li>
       <li data-os="windows"><a class="file" href="https://github.com/PaoloCalderone/SandboxAnywhere-demo/releases/latest/download/SandboxAnywhere-Windows-Setup.exe"><div><strong>Windows</strong><span>Installer, <span data-size data-file="SandboxAnywhere-Windows-Setup.exe">124 MB</span></span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></li>
       <li data-os="windows-portable"><a class="file" href="https://github.com/PaoloCalderone/SandboxAnywhere-demo/releases/latest/download/SandboxAnywhere-Windows-Portable.exe"><div><strong>Windows portable</strong><span>One file, runs from a USB drive, <span data-size data-file="SandboxAnywhere-Windows-Portable.exe">112 MB</span></span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></li>
       <li data-os="linux"><a class="file" href="https://github.com/PaoloCalderone/SandboxAnywhere-demo/releases/latest/download/SandboxAnywhere-Linux-x64.deb"><div><strong>Linux</strong><span>Ubuntu package, Intel or AMD, <span data-size data-file="SandboxAnywhere-Linux-x64.deb">102 MB</span></span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></li>
@@ -149,6 +150,6 @@
 <button class="motion-toggle" id="motion-toggle" type="button" hidden></button>
 
 <script src="app.js?v=1" defer></script>
-<script src="site.js?v=2" defer></script>
+<script src="site.js?v=3" defer></script>
 </body>
 </html>
