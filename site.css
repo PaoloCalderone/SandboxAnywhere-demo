@@ -83,3 +83,7 @@
 .hero__title--long .line:last-child { margin-left: -.02em; padding-left: .02em; }
 @media (max-width: 900px) { .live { margin-inline: calc(var(--pad) * -.5); } .live iframe { height: 78svh; } .net__foot { flex-direction: column; } }
 .cursor.is-away { visibility: hidden; }
+
+/* Right to left, at the pace of the Hostr page. The padding closes the last gap, so the loop has no jump. */
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker__track { padding-right: 2.2rem; animation-duration: 98s; }
