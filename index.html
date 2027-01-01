@@ -35,7 +35,7 @@
     <a href="#app" data-nav>The app</a>
     <a href="#download" data-nav>Download</a>
   </nav>
-  <p class="clock"><span class="clock__dot"></span>v0.8.0</p>
+  <p class="clock"><span class="clock__dot"></span>v0.9.0</p>
 </header>
 
 <main>
@@ -54,7 +54,7 @@
             <span class="contact__cta-label" data-download-label>Download</span>
             <span class="contact__cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg></span>
           </a>
-          <p class="hero__note" data-download-note>Version 0.8.0 for Mac, Windows and Linux</p>
+          <p class="hero__note" data-download-note>Version 0.9.0 for Mac, Windows and Linux</p>
         </div>
       </div>
     </div>
@@ -90,7 +90,7 @@
     </header>
 
     <p class="lead reveal">This is the app itself. Use it.</p>
-    <div class="live reveal"><iframe src="app/?v=4" title="Interactive SandboxAnywhere app with example data" loading="lazy" allow="clipboard-write"></iframe></div>
+    <div class="live reveal"><iframe src="app/?v=5" title="Interactive SandboxAnywhere app with example data" loading="lazy" allow="clipboard-write"></iframe></div>
     <div class="net__foot"><p class="live__note">The same interface as the installed app, with example computers simulated in this page. Drag a sandbox to another computer, open one, type in its terminal. Nothing you do leaves your browser.</p><a class="textlink" href="app/" target="_blank" rel="noopener">Full window <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></a></div>
 
     <div class="facts">
@@ -99,6 +99,7 @@
       <details class="fact reveal"><summary><span>You hear about blocked requests</span><i aria-hidden="true"></i></summary><p>When a sandbox tries to reach something you have not allowed, the app shows it and you choose Allow or Block. Everything blocked stays listed in the Network tab, so you can change your mind later. Pings are reported too, but the sandbox engine never lets them out.</p></details>
       <details class="fact reveal"><summary><span>A browser you share</span><i aria-hidden="true"></i></summary><p>Watch the agent use a browser inside the sandbox. Take over to sign in to a site or answer a message, then hand it back. Files the page downloads stay in the sandbox.</p></details>
       <details class="fact reveal"><summary><span>All your computers together</span><i aria-hidden="true"></i></summary><p>Open the app on each one and press Connect. They find each other through your own Tailscale account, and no address is public. With a single computer you can skip this.</p></details>
+      <details class="fact reveal"><summary><span>Copies that make themselves</span><i aria-hidden="true"></i></summary><p>Choose how often to back up a sandbox and how many copies to keep. The agent keeps working while a copy is made. Pause one sandbox or the whole computer for a day, a week or until you resume. Restoring a copy makes a new sandbox and leaves the current one alone.</p></details>
       <details class="fact reveal"><summary><span>A server without a screen</span><i aria-hidden="true"></i></summary><p>Press Add a server and type the address you use for SSH. The app prepares the Linux computer from there, and it stays on for your sandboxes. It needs Ubuntu 24.04 and hardware virtualization. This part is new and has not run on a rented server yet.</p></details>
       <details class="fact reveal"><summary><span>Take a sandbox with you</span><i aria-hidden="true"></i></summary><p>Drag it to another computer, duplicate it, or save it to a file. Everything goes with it. Between computers with the same type of processor the whole disk is copied; otherwise your files and settings are copied and the programs are installed again. You see each step and the percentage while you keep working. The original stays, stopped, until you delete it.</p></details>
     </div>
@@ -108,7 +109,7 @@
     <header class="section__head">
       <span class="section__num">03</span>
       <h2 class="section__title" id="download-title">Download</h2>
-      <span class="section__meta">Version 0.8.0</span>
+      <span class="section__meta">Version 0.9.0</span>
     </header>
 
     <ul class="files" id="files">
@@ -151,6 +152,6 @@
 <button class="motion-toggle" id="motion-toggle" type="button" hidden></button>
 
 <script src="app.js?v=1" defer></script>
-<script src="site.js?v=5" defer></script>
+<script src="site.js?v=6" defer></script>
 </body>
 </html>

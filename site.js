@@ -21,7 +21,7 @@
     mine.classList.add("is-yours");
     button.href = link.href;
     label.textContent = "Download for " + { mac: "Mac", windows: "Windows", linux: "Linux" }[os];
-    note.textContent = "Version 0.8.0, " + link.querySelector("[data-size]").textContent + (os === "mac" ? ". Apple silicon only" : "");
+    note.textContent = "Version 0.9.0, " + link.querySelector("[data-size]").textContent + (os === "mac" ? ". Apple silicon only" : "");
     document.querySelectorAll('[data-os-note="' + os + '"]').forEach(function (el) { el.classList.add("is-yours"); });
   } else if (os === "phone") {
     label.textContent = "See downloads";
